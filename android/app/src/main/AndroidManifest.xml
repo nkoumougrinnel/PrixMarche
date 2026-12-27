@@ -8,7 +8,7 @@
         android:allowBackup="true"
         android:label="PrixMarché"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
+        android:theme="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
 
         <activity
             android:name=".MainActivity"

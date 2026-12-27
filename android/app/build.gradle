@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace 'cm.supptic.prixmarche'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "cm.supptic.prixmarche"
         minSdk 24
-        targetSdk 34
+        targetSdk 36
         versionCode 1
         versionName "1.0"
 
@@ -29,8 +29,9 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.9.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.work:work-runtime:2.8.1'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+    implementation 'androidx.core:core-ktx:1.18.0'
+    implementation 'androidx.activity:activity:1.13.0'
 }

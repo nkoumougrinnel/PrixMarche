@@ -3,23 +3,13 @@ package cm.supptic.prixmarche.workers;
 import android.content.Context;
 import android.database.Cursor;
 
-import androidx.annotation.NonNull;
-import androidx.work.Worker;
-import androidx.work.WorkerParameters;
-
 import cm.supptic.prixmarche.data.DatabaseHelper;
 import cm.supptic.prixmarche.utils.NotificationHelper;
 
-public class AlertWorker extends Worker {
+public class AlertWorker {
 
-    public AlertWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
-        super(context, workerParams);
-    }
-
-    @NonNull
-    @Override
-    public Result doWork() {
-        DatabaseHelper dbHelper = new DatabaseHelper(getApplicationContext());
+    public static void checkAlerts(Context context) {
+        DatabaseHelper dbHelper = new DatabaseHelper(context);
         Cursor cursor = dbHelper.getSeuilsActifs();
 
         try {
@@ -35,22 +25,20 @@ public class AlertWorker extends Worker {
                     String sens = cursor.getString(sensIndex);
                     int montant = cursor.getInt(montantIndex);
 
-                    // Vérification du prix actuel (simulée ou récupérée depuis la base locale)
-                    // Si le seuil est franchi, on déclenche une notification locale
-                    boolean seuilFranchi = false; // Logique de vérification
+                    // Logique de vérification des seuils
+                    boolean seuilFranchi = false; 
 
                     if (seuilFranchi) {
                         NotificationHelper.showNotification(
-                                getApplicationContext(),
+                                context,
                                 "Alerte PrixMarché : " + produit,
                                 "Le prix sur le marché de " + marche + " a atteint " + montant + " FCFA (" + sens + ")."
                         );
                     }
                 } while (cursor.moveToNext());
             }
-            return Result.success();
         } catch (Exception e) {
-            return Result.failure();
+            e.printStackTrace();
         } finally {
             if (cursor != null) {
                 cursor.close();

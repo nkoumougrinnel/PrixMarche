@@ -3,22 +3,12 @@ package cm.supptic.prixmarche.workers;
 import android.content.Context;
 import android.database.Cursor;
 
-import androidx.annotation.NonNull;
-import androidx.work.Worker;
-import androidx.work.WorkerParameters;
-
 import cm.supptic.prixmarche.data.DatabaseHelper;
 
-public class SyncWorker extends Worker {
+public class SyncWorker {
 
-    public SyncWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
-        super(context, workerParams);
-    }
-
-    @NonNull
-    @Override
-    public Result doWork() {
-        DatabaseHelper dbHelper = new DatabaseHelper(getApplicationContext());
+    public static void syncPendingRecords(Context context) {
+        DatabaseHelper dbHelper = new DatabaseHelper(context);
         Cursor cursor = dbHelper.getRelevesEnAttente();
 
         try {
@@ -34,8 +24,7 @@ public class SyncWorker extends Worker {
                     String marche = cursor.getString(marcheIndex);
                     int prix = cursor.getInt(prixIndex);
 
-                    // Simulation d'envoi réseau vers l'API Flask (/prices)
-                    // En production, utiliser Retrofit ici.
+                    // Simulation d'envoi réseau des relevés en attente (Mode hors ligne)
                     boolean sentSuccessfully = true; 
 
                     if (sentSuccessfully) {
@@ -43,9 +32,8 @@ public class SyncWorker extends Worker {
                     }
                 } while (cursor.moveToNext());
             }
-            return Result.success();
         } catch (Exception e) {
-            return Result.retry();
+            e.printStackTrace();
         } finally {
             if (cursor != null) {
                 cursor.close();
